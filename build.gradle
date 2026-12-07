@@ -1,0 +1,66 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev.legacyforge' version '2.0.86'
+}
+
+version = project.apexcore_version
+group = 'com.omnicrox.apexcore'
+base { archivesName = "apexcore-${project.minecraft_version}" }
+
+java { toolchain.languageVersion = JavaLanguageVersion.of(17) }
+
+// The other Apex mods come from their GitHub releases (github.com/OMNICROX/<repo>/releases, tag v<version>).
+// A jar in libs/ with the release name (for example libs/apexlib-1.20.1-0.1.0.jar) is used instead when it is there.
+def apexReleases = (findProperty('apex_releases_url') ?: 'https://github.com/OMNICROX').toString()
+repositories {
+    flatDir { dirs 'libs'; content { includeGroup 'libs' } }
+    ivy {
+        name = 'ApexReleases'
+        url = apexReleases
+        allowInsecureProtocol = apexReleases.startsWith('http:')
+        patternLayout { artifact "[organisation]/releases/download/v[revision]/[module]-${project.minecraft_version}-[revision].[ext]" }
+        metadataSources { artifact() }
+        content { includeGroup 'ApexLib'; includeGroup 'ApexGuide' }
+    }
+}
+def apexMod = { String repo, String module, String ver ->
+    def name = "${module}-${project.minecraft_version}-${ver}"
+    file("libs/${name}.jar").exists() ? "libs:${name}" : "${repo}:${module}:${ver}"
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.gtceu.com' }                  // GTCEu
+    maven { url = 'https://maven.firstdark.dev/snapshots' }    // LDLib
+    maven { url = 'https://maven.firstdark.dev/releases' }
+    maven { url = 'https://maven.tterrag.com/' }                // Registrate
+}
+
+legacyForge {
+    version = project.forge_version
+    parchment {
+        minecraftVersion = project.minecraft_version
+        mappingsVersion = project.parchment_version
+    }
+    mods {
+        apexcore { sourceSet(sourceSets.main) }
+    }
+}
+
+dependencies {
+    modImplementation apexMod('ApexLib', 'apexlib', project.apexlib_version)
+    modImplementation "com.gregtechceu.gtceu:gtceu-1.20.1:${project.gtceu_version}"
+    modImplementation "com.lowdragmc.ldlib:ldlib-forge-1.20.1:${project.ldlib_version}"
+    modImplementation "com.tterrag.registrate:Registrate:${project.registrate_version}"
+    compileOnly 'org.jetbrains:annotations:26.0.1'
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+jar { from('LICENSE') { rename { 'LICENSE-apexcore' } } }
+
+processResources {
+    var props = [apexcore_version: project.apexcore_version, apexlib_version: project.apexlib_version, gtceu_version: project.gtceu_version]
+    inputs.properties props
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) { expand props }
+}

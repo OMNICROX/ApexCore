@@ -1,0 +1,12 @@
+.gradle/
+build/
+run/
+runs/
+out/
+bin/
+libs/*.jar
+*.iml
+.idea/
+.vscode/
+eclipse/
+src/generated/resources/.cache/
