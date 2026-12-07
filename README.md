@@ -36,7 +36,7 @@ GPL-3.0-or-later, see [LICENSE](LICENSE).
 | Mod | Job |
 | --- | --- |
 | [Apex Lib](https://github.com/OMNICROX/ApexLib) | Shared code for the mods below. Does nothing on its own. |
-| [GregTech Apex Additions](https://github.com/OMNICROX/GregTech-Apex-Additions) | GregTech content: machines, materials, GTNH-style multiblocks, the Ascension Gate. |
+| [GregTech Apex Additions](https://github.com/OMNICROX/GregTech-Apex-Additions) | GregTech content: machines, materials, GTNH-style multiblocks. |
 | [Apex Core](https://github.com/OMNICROX/ApexCore) | The pack's own recipe changes and integrations, moved out of KubeJS. |
 | [Apex Guide](https://github.com/OMNICROX/ApexGuide) | The in-game guidebook. |
 | [GTNH ArchitectureCraft Shapes](https://github.com/OMNICROX/GTNH-Architecture-Shapes) | Sawbench shapes for building. |
