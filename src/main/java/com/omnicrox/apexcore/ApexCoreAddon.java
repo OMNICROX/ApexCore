@@ -3,6 +3,7 @@ package com.omnicrox.apexcore;
 import com.gregtechceu.gtceu.api.addon.GTAddon;
 import com.gregtechceu.gtceu.api.addon.IGTAddon;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
+import com.omnicrox.apexcore.recipe.Ae2ProcessorRecipes;
 import com.omnicrox.apexcore.recipe.WaferRecipes;
 import net.minecraft.data.recipes.FinishedRecipe;
 import net.minecraft.resources.ResourceLocation;
@@ -33,5 +34,6 @@ public class ApexCoreAddon implements IGTAddon {
     @Override
     public void addRecipes(Consumer<FinishedRecipe> provider) {
         WaferRecipes.add(provider);
+        Ae2ProcessorRecipes.add(provider);
     }
 }
