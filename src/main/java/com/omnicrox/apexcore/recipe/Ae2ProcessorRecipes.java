@@ -62,7 +62,8 @@ public final class Ae2ProcessorRecipes {
             new ResourceLocation("advanced_ae", "quantum_processor_chamber"),
             new ResourceLocation("advanced_ae", "accumulation_processor_chamber"),
             new ResourceLocation("advanced_ae", "energy_processor_chamber"),
-            new ResourceLocation("myotus", "advanced_ae/reaction_chamer/aae_compat_processor"));
+            new ResourceLocation("myotus", "advanced_ae/reaction_chamer/aae_compat_processor"),
+            new ResourceLocation("insaneae", "compat/advanced_ae/reaction/insane_processor"));
     /** the blocks that only run the removed recipes */
     private static final Set<ResourceLocation> INSCRIBER_BLOCKS = Set.of(new ResourceLocation("ae2", "inscriber"),
             new ResourceLocation("expatternprovider", "ex_inscriber"),
@@ -81,7 +82,9 @@ public final class Ae2ProcessorRecipes {
         ResourceLocation type = BuiltInRegistries.RECIPE_TYPE.getKey(r.getType());
         if (INSCRIBER_TYPE.equals(type) || CUTTER_TYPE.equals(type)) return true;
         if (REACTION_PROCESSORS.contains(r.getId())) return true;
-        if (type != null && type.getNamespace().equals("advanced_ae") && type.getPath().contains("reaction")) return makesProcessor(r);
+        // Advanced AE doesn't register the type of its Reaction Chamber, so other add-ons' recipes for it are known by their class
+        if (type == null ? r.getClass().getName().contains("ReactionChamber")
+                : type.getNamespace().equals("advanced_ae") && type.getPath().contains("reaction")) return makesProcessor(r);
         // crafting recipes for the Inscriber itself. Custom recipe types can need a level or a container for their
         // result, so only vanilla crafting is looked at; a pack that moves AE2 crafting elsewhere removes its own.
         if (r.getType() != RecipeType.CRAFTING) return false;

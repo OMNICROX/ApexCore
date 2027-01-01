@@ -1,0 +1,18 @@
+{
+  "apexcore.title.welcome_back": "Welcome back",
+  "apexcore.title.welcome": "Welcome",
+  "apexcore.title.no_world": "No world yet",
+  "apexcore.title.played.today": "Played today",
+  "apexcore.title.played.yesterday": "Played yesterday",
+  "apexcore.title.played.days": "Played %s days ago",
+  "apexcore.title.continue": "Continue",
+  "apexcore.title.new_world": "New world",
+  "apexcore.title.stamp": "APPROVED",
+  "apexcore.title.style": "Style",
+  "apexcore.title.style.apex_night": "Apex Night",
+  "apexcore.title.style.foundry": "Foundry",
+  "apexcore.title.style.mine": "Mine",
+  "apexcore.title.style.terminal": "Green Terminal",
+  "apexcore.title.style.blueprint": "Blueprint",
+  "apexcore.title.style.minecraft": "Normal Minecraft menu"
+}

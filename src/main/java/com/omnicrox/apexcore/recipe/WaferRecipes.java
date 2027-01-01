@@ -28,6 +28,7 @@ public final class WaferRecipes {
     private static final String[] BOULES = { "naquadah", "neutronium" };
 
     public static void remove(Consumer<ResourceLocation> consumer) {
+        if (purifiedWater(3) == null || purifiedWater(5) == null) return; // nothing to cut with instead: GTCEu's cuts stay
         for (String b : BOULES)
             for (String suffix : new String[] { "", "_water", "_distilled_water" })
                 consumer.accept(new ResourceLocation("gtceu", "cutter/cut_" + b + "_boule" + suffix));

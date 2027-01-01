@@ -2,6 +2,16 @@
 
 Versions are `main.update.bugfix`. Newest first.
 
+## 0.4.0
+- The title screen has something new. We won't say what, go and look. "Style" at the bottom changes it, also back to the
+  normal Minecraft menu.
+- A Continue button takes you straight back into the world you played last, and the buttons other mods add stand in one column.
+- `ae2.replaceInscriber` also takes InsaneAE's Insane Processor out of the Advanced AE Reaction Chamber (and any other add-on's
+  finished processor): Advanced AE doesn't register that recipe type, so the check missed it.
+- Naquadah and neutronium boules keep GTCEu's own cuts when no installed mod has purified water. They could not be cut at all.
+- Our own files now carry additional terms under GPL section 7 (`ADDITIONAL-TERMS.md`, also inside the jar): keep the
+  credits, give a modified version its own name and mod ID and say it is modified, don't use our names to promote it.
+
 ## 0.3.1
 - `ae2.replaceInscriber` now also closes the other two ways to make processors without GregTech:
   - ExtendedAE's Circuit Cutter is removed: its recipes and the crafting recipes for it and ExtendedAE Plus's version.

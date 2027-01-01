@@ -1,6 +1,6 @@
 modLoader="javafml"
 loaderVersion="[47,)"
-license="GPL-3.0-or-later"
+license="GPL-3.0-or-later with additional terms (ADDITIONAL-TERMS-apexcore.md)"
 issueTrackerURL="https://github.com/OMNICROX/ApexCore/issues"
 
 [[mods]]
@@ -9,6 +9,7 @@ version="${apexcore_version}"
 displayName="Apex Core"
 displayURL="https://github.com/OMNICROX/ApexCore"
 authors="OMNICROX"
+credits="Apex Core by OMNICROX"
 description='''
 The Apex Ascension modpack's own recipe changes, fixes and integrations (like GTNH's NewHorizonsCoreMod).
 Replaces the pack's KubeJS scripts one at a time.
